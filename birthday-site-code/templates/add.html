@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить день рождения{% endblock %}
+
+{% block content %}
+
+<section class="page-card">
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Добавить человека</h1>
+            <p class="page-subtitle">
+                Заполни имя, дату рождения и дополнительную заметку.
+            </p>
+        </div>
+    </div>
+
+<form class="form" method="post">
+    <div class="form-group">
+        <label for="name">Имя</label>
+        <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Например: Мама"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="birth_date">Дата рождения</label>
+        <input
+            id="birth_date"
+            name="birth_date"
+            type="date"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="note">Дополнительное</label>
+        <textarea
+            id="note"
+            name="note"
+            placeholder="Например: что подарить, полное имя, важные детали"
+        ></textarea>
+    </div>
+
+    <div class="actions">
+        <button class="btn" type="submit">Сохранить</button>
+        <a class="btn btn-secondary" href="{{ url_for('main') }}">Назад</a>
+    </div>
+</form>
+
+</section>
+{% endblock %}

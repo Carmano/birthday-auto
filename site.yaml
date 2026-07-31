@@ -1,0 +1,7 @@
+- name: birthday-site
+  hosts: birthday
+  become: true
+  vars_files:
+    - group_vars/birthday/vars.yaml
+  roles:
+    - birthday

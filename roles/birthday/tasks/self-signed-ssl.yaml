@@ -1,0 +1,21 @@
+- name: Ensure SSL directory exists
+  ansible.builtin.file:
+    path: /etc/ssl/birthday
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Generate private key
+  community.crypto.openssl_privatekey:
+    path: "{{ nginx_birthday_ssl_certificate_key }}"
+    size: 2048
+    mode: "0600"
+
+- name: Generate self-signed certificate
+  community.crypto.x509_certificate:
+    path: "{{ nginx_birthday_ssl_certificate }}"
+    privatekey_path: "{{ nginx_birthday_ssl_certificate_key }}"
+    provider: selfsigned
+    selfsigned_not_after: "+365d"
+    mode: "0644"

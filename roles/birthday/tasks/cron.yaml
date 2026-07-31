@@ -1,0 +1,24 @@
+- name: Set cron timezone for birthday jobs
+  ansible.builtin.cron:
+    name: CRON_TZ
+    env: yes
+    value: Asia/Novosibirsk
+    user: www-data
+
+- name: Ensure log file exists with correct owner
+  ansible.builtin.file:
+    path: /var/log/birthday-notify.log
+    state: touch
+    owner: www-data
+    group: www-data
+    mode: "0644"
+    modification_time: preserve
+    access_time: preserve
+
+- name: Add birthday notification cron job
+  ansible.builtin.cron:
+    name: "birthday notify"
+    user: www-data
+    minute: "0"
+    hour: "1,20"
+    job: "cd {{ app_dir }} && flock -n /tmp/birthday-notify.lock {{ app_dir }}/venv/bin/python notify_birthdays.py >> /var/log/birthday-notify.log 2>&1"

@@ -1,0 +1,50 @@
+- name: ensure exists /var/www
+  ansible.builtin.file:
+    path: /var/www
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+
+- name: edir owner
+  ansible.builtin.file:
+    path: '/var/www/birthday'
+    owner: 'www-data'
+    group: 'www-data'
+    recurse: true
+
+
+- name: clone git-repo
+  become_user: www-data
+  ansible.builtin.git:
+    repo: 'https://github.com/Carmano/birthday-site.git'
+    dest: '/var/www/birthday'
+
+
+- name: create venv
+  ansible.builtin.command:
+    cmd: python3 -m venv {{ app_dir }}/venv
+    creates: "{{ app_dir }}/venv/bin/python3"
+
+
+- name: ownership venv
+  ansible.builtin.file:
+    path: "{{ app_dir }}/venv"
+    owner: 'www-data'
+    group: 'www-data'
+    mode: "0755"
+    recurse: true
+
+
+- name: install python dependencies
+  ansible.builtin.pip:
+    requirements: "{{ app_dir }}/requirements.txt"
+    virtualenv: "{{ app_dir }}/venv"
+
+
+- name: set env
+  ansible.builtin.template:
+    src: env-app.j2
+    dest: "{{ app_dir }}/.env"
+  

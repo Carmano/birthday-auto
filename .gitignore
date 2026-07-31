@@ -1,0 +1,14 @@
+.*
+!.gitignore
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+*.db
+*.sqlite
+*.sqlite3
+
+# Логи
+*.log

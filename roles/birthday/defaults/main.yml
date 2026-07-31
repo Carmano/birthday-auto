@@ -1,0 +1,13 @@
+
+nginx_birthday_ssl_certificate: "/etc/ssl/birthday/fullchain.pem"
+nginx_birthday_ssl_certificate_key: "/etc/ssl/birthday/privatekey.key"
+acme_email: 'tuvanchap_tumen@mail.ru'
+app_dir: '/var/www/birthday'
+
+
+common_utils_apt:
+  - curl
+  - wget
+  - cron
+  - nginx
+  - python3.12-venv

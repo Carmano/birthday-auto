@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Редактировать</h2>
+
+<form method="post">
+    <label>Имя</label>
+    <input type="text" name="name" value="{{ person.name }}" required>
+
+    <label>Дата рождения</label>
+    <input type="date" name="birth_date" value="{{ person.birth_date }}" required>
+
+    <label>Заметка</label>
+    <textarea name="note">{{ person.note or "" }}</textarea>
+
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

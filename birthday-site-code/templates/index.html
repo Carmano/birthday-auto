@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Notes — дни рождения близких</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="hero-card">
+                <div class="logo">
+                    <span class="logo-icon">🎂</span>
+                    <span>Birthday Notes</span>
+                </div>
+
+                <p class="eyebrow">Личный календарь дней рождения</p>
+
+                <h1>Не забывай поздравлять важных людей</h1>
+
+                <p class="description">
+                    Простой личный сайт для хранения дней рождения близких,
+                    друзей и всех тех, кого хочется поздравить вовремя.
+                </p>
+
+                <div class="actions">
+                    <a class="button primary" href="/login">Войти</a>
+                    <a class="button secondary" href="/main">Открыть список</a>
+                </div>
+
+                <div class="features">
+                    <div>
+                        <strong>SQLite</strong>
+                        <span>локальное хранение</span>
+                    </div>
+
+                    <div>
+                        <strong>Telegram</strong>
+                        <span>уведомления</span>
+                    </div>
+
+                    <div>
+                        <strong>Private</strong>
+                        <span>только для тебя</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-card">
+                <div class="preview-header">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="birthday-card active">
+                    <div>
+                        <p>Сегодня</p>
+                        <h3>Мама</h3>
+                    </div>
+                    <span>🎉</span>
+                </div>
+
+                <div class="birthday-card">
+                    <div>
+                        <p>Через 3 дня</p>
+                        <h3>Саня</h3>
+                    </div>
+                    <span>🎁</span>
+                </div>
+
+                <div class="birthday-card">
+                    <div>
+                        <p>Через 12 дней</p>
+                        <h3>Аня</h3>
+                    </div>
+                    <span>✨</span>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

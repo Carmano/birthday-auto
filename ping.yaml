@@ -1,0 +1,11 @@
+---
+- name: Check connection
+  hosts: all
+  gather_facts: false
+  vars_files:
+    - group_vars/birthday/vars.yaml
+  tasks:
+  - name: ping hosts
+    ansible.builtin.ping:
+
+    

@@ -1,0 +1,17 @@
+- name: Disable unattended-upgrades service during deploy
+  ansible.builtin.systemd:
+    name: unattended-upgrades
+    enabled: false
+    state: stopped
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: install common utilites via apt
+  apt:
+    name: '{{ common_utils_apt }}'
+    state: present
+  when:
+    ansible_os_family == "Debian"

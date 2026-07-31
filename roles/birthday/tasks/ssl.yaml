@@ -1,0 +1,73 @@
+- name: Ensure SSL directory exists
+  ansible.builtin.file:
+    path: /etc/ssl/birthday
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+
+- name: download acme.sh installer
+  ansible.builtin.get_url:
+    url: https://get.acme.sh
+    dest: /tmp/get_acme.sh
+    mode: "0755"
+
+
+- name: install acme.sh
+  ansible.builtin.command: /tmp/get_acme.sh
+  args:
+    creates: /root/.acme.sh/acme.sh
+
+
+- name: set acme account email
+  ansible.builtin.lineinfile:
+    path: /root/.acme.sh/account.conf
+    regexp: '^ACCOUNT_EMAIL='
+    line: 'ACCOUNT_EMAIL="{{ acme_email }}"'
+    create: true
+
+
+- name: Gather service facts
+  ansible.builtin.service_facts:
+
+
+- name: Check if nginx is currently running
+  ansible.builtin.set_fact:
+    nginx_was_running: >-
+      {{ 'nginx.service' in ansible_facts.services
+         and ansible_facts.services['nginx.service'].state == 'running' }}
+
+
+- name: Stop nginx to free port 80 for standalone
+  ansible.builtin.systemd:
+    name: nginx
+    state: stopped
+  when: nginx_was_running | bool
+
+
+- name: Issue certificate via standalone
+  ansible.builtin.command:
+    cmd: >
+      /root/.acme.sh/acme.sh --issue
+      --server letsencrypt
+      -d {{ ansible_host }}
+      --standalone
+      --certificate-profile shortlived
+      --days 3
+  register: acme_issue
+  changed_when: "'Cert success' in acme_issue.stdout"
+  failed_when:
+    - acme_issue.rc != 0
+    - acme_issue.rc != 2
+
+- name: Install certificate to nginx location
+  ansible.builtin.command:
+    cmd: >
+      /root/.acme.sh/acme.sh --install-cert
+      -d {{ ansible_host }}
+      --key-file {{ nginx_birthday_ssl_certificate_key }}
+      --fullchain-file {{ nginx_birthday_ssl_certificate }}
+      --reloadcmd "systemctl reload-or-restart nginx"
+  changed_when: true
+  
