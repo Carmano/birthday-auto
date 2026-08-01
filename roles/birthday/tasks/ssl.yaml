@@ -7,24 +7,24 @@
     mode: "0755"
 
 
-- name: download acme.sh installer
+- name: Download acme.sh installer
   ansible.builtin.get_url:
     url: https://get.acme.sh
     dest: /tmp/get_acme.sh
     mode: "0755"
 
 
-- name: install acme.sh
+- name: Install acme.sh
   ansible.builtin.command: /tmp/get_acme.sh
   args:
     creates: /root/.acme.sh/acme.sh
 
 
-- name: set acme account email
+- name: Set acme account email
   ansible.builtin.lineinfile:
     path: /root/.acme.sh/account.conf
     regexp: '^ACCOUNT_EMAIL='
-    line: 'ACCOUNT_EMAIL="{{ acme_email }}"'
+    line: 'ACCOUNT_EMAIL="{{ birthday_acme_email }}"'
     create: true
 
 
@@ -70,4 +70,3 @@
       --fullchain-file {{ nginx_birthday_ssl_certificate }}
       --reloadcmd "systemctl reload-or-restart nginx"
   changed_when: true
-  

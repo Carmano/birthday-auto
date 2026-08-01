@@ -21,4 +21,4 @@
     user: www-data
     minute: "0"
     hour: "1,20"
-    job: "cd {{ app_dir }} && flock -n /tmp/birthday-notify.lock {{ app_dir }}/venv/bin/python notify_birthdays.py >> /var/log/birthday-notify.log 2>&1"
+    job: "cd {{ birthday_app_dir }} && flock -n /tmp/birthday-notify.lock {{ birthday_app_dir }}/venv/bin/python notify_birthdays.py >> /var/log/birthday-notify.log 2>&1"

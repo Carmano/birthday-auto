@@ -1,13 +1,12 @@
 ---
-- name: deploy nginx conf
-  template:
+- name: Deploy nginx conf
+  ansible.builtin.template:
     src: nginx.conf.j2
     dest: /etc/nginx/sites-available/default
-  notify: restart nginx
+  notify: Restart nginx
 
-- name: enable site
-  file:
+- name: Enable site
+  ansible.builtin.file:
     src: /etc/nginx/sites-available/default
     dest: /etc/nginx/sites-enabled/default
     state: link
-

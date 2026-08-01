@@ -1,22 +1,22 @@
-- import_tasks: common.yaml
+- ansible.builtin.import_tasks: common.yaml
   tags: common
 
-- import_tasks: birthday-site.yaml
+- ansible.builtin.import_tasks: birthday-site.yaml
   tags: app, birthday
 
-- import_tasks: gunicorn.yaml
+- ansible.builtin.import_tasks: gunicorn.yaml
   tags: gunicorn
 
-- import_tasks: ssl.yaml
+- ansible.builtin.import_tasks: ssl.yaml
   tags: ssl
   when: mode == "prodaction"
 
-- import_tasks: self-signed-ssl.yaml
+- ansible.builtin.import_tasks: self-signed-ssl.yaml
   tags: ss-ssl, self-signed-ssl, ssssl
   when: mode != "prodaction"
 
-- import_tasks: nginx.yaml
+- ansible.builtin.import_tasks: nginx.yaml
   tags: nginx
 
-- import_tasks: cron.yaml
+- ansible.builtin.import_tasks: cron.yaml
   tags: cron

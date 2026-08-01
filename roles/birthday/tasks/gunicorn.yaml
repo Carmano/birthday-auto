@@ -1,4 +1,4 @@
-- name: create service gunicorn
+- name: Create service gunicorn
   template:
     src: gunicorn.service.j2
     dest: /etc/systemd/system/birthday-site.service
@@ -9,7 +9,7 @@
     - reload systemd
     - restart gunicorn
 
-- name: enable gunicorn
+- name: Enable gunicorn
   ansible.builtin.systemd:
     name: birthday-site
     enabled: true 

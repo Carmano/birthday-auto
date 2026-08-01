@@ -9,9 +9,9 @@
     update_cache: yes
     cache_valid_time: 3600
 
-- name: install common utilites via apt
-  apt:
-    name: '{{ common_utils_apt }}'
+- name: Install common utilites via apt
+  ansible.builtin.apt:
+    name: '{{ birthday_common_utils_apt }}'
     state: present
   when:
     ansible_os_family == "Debian"

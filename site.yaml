@@ -1,4 +1,4 @@
-- name: birthday-site
+- name: Birthday-site
   hosts: birthday
   become: true
   vars_files:

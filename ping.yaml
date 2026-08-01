@@ -5,7 +5,5 @@
   vars_files:
     - group_vars/birthday/vars.yaml
   tasks:
-  - name: ping hosts
-    ansible.builtin.ping:
-
-    
+    - name: Ping hosts
+      ansible.builtin.ping:

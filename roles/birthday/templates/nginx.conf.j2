@@ -13,11 +13,11 @@ server {
 
     server_name _;
 
-    ssl_certificate     {{ nginx_birthday_ssl_certificate }};
-    ssl_certificate_key {{ nginx_birthday_ssl_certificate_key }};
+    ssl_certificate     {{ birthday_nginx_ssl_certificate }};
+    ssl_certificate_key {{ birthday_nginx_ssl_certificate_key }};
 
     location /static/ {
-        alias {{ app_dir }}/static/;
+        alias {{ birthday_app_dir }}/static/;
     }
 
     location / {
